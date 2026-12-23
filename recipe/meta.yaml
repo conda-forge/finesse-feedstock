@@ -13,6 +13,8 @@ source:
     - comment-environment-test.patch
     - skip-failing-plot-windows.patch
     - hypothesis-label.patch
+    - benchmark-args-pyproject-toml.patch
+
 
 build:
   number: 1

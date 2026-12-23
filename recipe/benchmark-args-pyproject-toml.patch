@@ -1,0 +1,13 @@
+diff --git i/pyproject.toml w/pyproject.toml
+index a1e55a725..330fb51a5 100644
+--- i/pyproject.toml
++++ w/pyproject.toml
+@@ -144,7 +144,7 @@ testpaths = ["tests"]
+ # Avoids need for __init__.py in test directories and run benchmarks only once by default
+ # Meaning of 'auto' is determined by pytest hook in conftest.py
+ # Use PYTEST_XDIST_AUTO_NUM_WORKERS env variable to overwrite
+-addopts = "--import-mode=importlib --benchmark-disable -n auto --dist loadfile --ignore=tests/benchmarks --ignore=tests/testutils"
++addopts = "--import-mode=importlib -n auto --dist loadfile --ignore=tests/testutils"
+ 
+ [tool.doc8]
+ # Documentation line length consistent with Black, and roughly maximum to avoid
