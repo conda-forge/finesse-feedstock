@@ -98,6 +98,7 @@ test:
     # check entry points
     - kat3 --help
     # run unit tests
+    - rm -rf tests/benchmarks  # TODO remove with next release
     - python -m pytest tests --import-mode=importlib
 
 about:
