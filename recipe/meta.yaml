@@ -12,6 +12,7 @@ source:
     # This test requires the git repo to be present, commenting it out
     - comment-environment-test.patch
     - skip-failing-plot-windows.patch
+    - hypothesis-label.patch
 
 build:
   number: 1

@@ -1,0 +1,17 @@
+diff --git i/tests/testutils/fuzzing.py w/tests/testutils/fuzzing.py
+index 9d296e385..c593fd5dd 100644
+--- i/tests/testutils/fuzzing.py
++++ w/tests/testutils/fuzzing.py
+@@ -86,9 +86,9 @@ def numbers(draw, operations=False):
+ @composite
+ def rtl_sets(draw):
+     """R, T, L adding up to 1."""
+-    R = draw(positive_normal_float, label="R")
+-    T = draw(positive_normal_float, label="T")
+-    L = draw(positive_normal_float, label="L")
++    R = draw(positive_normal_float)
++    T = draw(positive_normal_float)
++    L = draw(positive_normal_float)
+ 
+     # Don't allow R, T and L to be too small.
+     if R != 0:
