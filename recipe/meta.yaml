@@ -67,7 +67,6 @@ requirements:
 test:
   requires:
     - pytest
-    - pytest-benchmark !=5.3.0
     - pytest-xdist
     - faker
     - hypothesis
@@ -95,10 +94,8 @@ test:
     - python -m pip check
     # check entry points
     - kat3 --help
-    # Skipping still runs test_benchmark_creation which fails on linux 
-    - rm -rf tests/benchmarks
     # run unit tests
-    - python -m pytest tests --import-mode=importlib --benchmark-skip
+    - python -m pytest tests --import-mode=importlib
 
 about:
   home: https://finesse.ifosim.org/
