@@ -12,9 +12,12 @@ source:
     # This test requires the git repo to be present, commenting it out
     - comment-environment-test.patch
     - skip-failing-plot-windows.patch
+    - hypothesis-label.patch
+    - benchmark-args-pyproject-toml.patch
+
 
 build:
-  number: 0
+  number: 1
   skip: true  # [py<311]
   entry_points:
     - kat3 = finesse.__main__:cli
@@ -67,7 +70,6 @@ requirements:
 test:
   requires:
     - pytest
-    - pytest-benchmark !=5.3.0
     - pytest-xdist
     - faker
     - hypothesis
@@ -95,10 +97,9 @@ test:
     - python -m pip check
     # check entry points
     - kat3 --help
-    # Skipping still runs test_benchmark_creation which fails on linux 
-    - rm -rf tests/benchmarks
     # run unit tests
-    - python -m pytest tests --import-mode=importlib --benchmark-skip
+    - rm -rf tests/benchmarks  # TODO remove with next release
+    - python -m pytest tests --import-mode=importlib
 
 about:
   home: https://finesse.ifosim.org/
